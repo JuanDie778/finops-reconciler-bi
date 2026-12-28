@@ -1,0 +1,24 @@
+{
+  "output_dir": "C:\\Users\\ussaa\\Documents\\Target enterprise for job\\demos_demanda\\finops-reconciler-bi\\tests\\fixtures\\spanish_bank_suite",
+  "files_generated": [
+    "bank_bbva_csv_part1.csv",
+    "bank_bbva_csv_part2_overlap.csv",
+    "bank_caixabank_sepa_mar2026.xml",
+    "bank_header_drift_trap.csv",
+    "bank_santander_corrupt_r33.n43",
+    "bank_santander_mar2026.n43",
+    "budget_monthly_2026.csv",
+    "erp_ledger_mar2026.csv",
+    "erp_ledger_mar2026.xlsx",
+    "suite_manifest.json"
+  ],
+  "ledger_rows": 19,
+  "budget_rows": 5,
+  "bbva_csv_balances": {
+    "account_id": "ES-BBVA-0182-9001",
+    "iban": "ES1201820001000000009001",
+    "currency": "EUR",
+    "opening_balance": "10000.00",
+    "closing_balance": "8755.00"
+  }
+}

@@ -1,0 +1,147 @@
+// =============================================================================
+// finops-reconciler-bi — Governed Power BI DAX Measures Library
+// Matches sql/semantic_views.sql to the exact cent.
+// Paste into a dedicated "_Measures" table in Power BI Desktop.
+// =============================================================================
+
+Operating Inflows EUR =
+VAR TxnCount = COUNTROWS(fact_bank_movements)
+VAR RawCents =
+    CALCULATE(
+        SUM(fact_bank_movements[amount_cents]),
+        fact_bank_movements[classification] <> "INTERNAL_TRANSFER",
+        fact_bank_movements[amount_cents] > 0
+    )
+RETURN
+    IF(TxnCount = 0, BLANK(), DIVIDE(COALESCE(RawCents, 0), 100))
+
+Operating Outflows EUR =
+VAR TxnCount = COUNTROWS(fact_bank_movements)
+VAR RawCents =
+    CALCULATE(
+        -SUM(fact_bank_movements[amount_cents]),
+        fact_bank_movements[classification] <> "INTERNAL_TRANSFER",
+        fact_bank_movements[amount_cents] < 0
+    )
+RETURN
+    IF(TxnCount = 0, BLANK(), DIVIDE(COALESCE(RawCents, 0), 100))
+
+Net Operating Cash EUR =
+VAR Inflows = [Operating Inflows EUR]
+VAR Outflows = [Operating Outflows EUR]
+RETURN
+    IF(ISBLANK(Inflows) && ISBLANK(Outflows), BLANK(), COALESCE(Inflows, 0) - COALESCE(Outflows, 0))
+
+Internal Transfers Excluded EUR =
+VAR RawCents =
+    CALCULATE(
+        -SUM(fact_bank_movements[amount_cents]),
+        fact_bank_movements[classification] = "INTERNAL_TRANSFER",
+        fact_bank_movements[amount_cents] < 0
+    )
+RETURN
+    DIVIDE(COALESCE(RawCents, 0), 100)
+
+Operating Ledger Spend EUR =
+VAR RowCount = COUNTROWS(fact_ledger_entries)
+VAR RawCents =
+    CALCULATE(
+        -SUM(fact_ledger_entries[amount_cents]),
+        fact_ledger_entries[classification] <> "INTERNAL_TRANSFER",
+        fact_ledger_entries[is_sentinel] = 0,
+        fact_ledger_entries[amount_cents] < 0,
+        fact_ledger_entries[doc_type] IN {"INVOICE", "EXPENSE"}
+    )
+RETURN
+    IF(RowCount = 0, BLANK(), DIVIDE(COALESCE(RawCents, 0), 100))
+
+Cash Opt-Out Spend EUR =
+VAR RawCents =
+    CALCULATE(
+        -SUM(fact_ledger_entries[amount_cents]),
+        fact_ledger_entries[classification] = "RECON_OPT_OUT_CASH",
+        fact_ledger_entries[is_sentinel] = 0,
+        fact_ledger_entries[amount_cents] < 0,
+        fact_ledger_entries[doc_type] IN {"INVOICE", "EXPENSE"}
+    )
+RETURN
+    DIVIDE(COALESCE(RawCents, 0), 100)
+
+// Anti-fan-out monthly budget measure: sums ONLY the monthly grain table fact_budget_monthly.
+// Connects 1:N via dim_department[department_id] and dim_date[date_key] -> fact_budget_monthly[month_start_date].
+Monthly Budget EUR =
+VAR BudgetRows = COUNTROWS(fact_budget_monthly)
+RETURN
+    IF(BudgetRows = 0, BLANK(), DIVIDE(SUM(fact_budget_monthly[budget_cents]), 100))
+
+Budget Variance EUR =
+VAR BudgetAmt = [Monthly Budget EUR]
+VAR ActualAmt = [Operating Ledger Spend EUR]
+RETURN
+    IF(ISBLANK(BudgetAmt) && ISBLANK(ActualAmt), BLANK(), COALESCE(BudgetAmt, 0) - COALESCE(ActualAmt, 0))
+
+Budget Variance % =
+DIVIDE([Budget Variance EUR], [Monthly Budget EUR])
+
+Total Bridges =
+COUNTROWS(fact_reconciliation_bridges)
+
+Clean Bridges =
+CALCULATE(
+    COUNTROWS(fact_reconciliation_bridges),
+    fact_reconciliation_bridges[status] IN {
+        "MATCHED",
+        "MATCHED_ALIAS",
+        "MATCHED_BATCH_1_TO_N",
+        "MATCHED_INSTALLMENTS_N_TO_1",
+        "RECON_OPT_OUT_CASH",
+        "INTERNAL_TRANSFER"
+    }
+)
+
+Break Bridges =
+[Total Bridges] - [Clean Bridges]
+
+Reconciliation Clean Rate % =
+DIVIDE([Clean Bridges], [Total Bridges])
+
+Open Break Exposure EUR =
+VAR RawCents =
+    CALCULATE(
+        SUMX(
+            fact_reconciliation_bridges,
+            IF(
+                fact_reconciliation_bridges[status] IN {"WRONG_PAYEE", "CURRENCY_MISMATCH"},
+                IF(
+                    fact_reconciliation_bridges[bank_amount_cents] <> 0,
+                    ABS(fact_reconciliation_bridges[bank_amount_cents]),
+                    ABS(fact_reconciliation_bridges[ledger_amount_cents])
+                ),
+                ABS(fact_reconciliation_bridges[delta_amount_cents])
+            )
+        ),
+        NOT (
+            fact_reconciliation_bridges[status] IN {
+                "MATCHED",
+                "MATCHED_ALIAS",
+                "MATCHED_BATCH_1_TO_N",
+                "MATCHED_INSTALLMENTS_N_TO_1",
+                "RECON_OPT_OUT_CASH",
+                "INTERNAL_TRANSFER"
+            }
+        )
+    )
+RETURN
+    DIVIDE(COALESCE(RawCents, 0), 100)
+
+Potential Duplicate Recovery =
+VAR RawCents =
+    CALCULATE(
+        SUM(fact_spend_audit_findings[potential_recovery_cents]),
+        fact_spend_audit_findings[rule_id] IN {"SA1", "SA2"}
+    )
+RETURN
+    DIVIDE(COALESCE(RawCents, 0), 100)
+
+Quarantined Rows Count =
+COUNTROWS(quarantine_records)

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finops-reconciler-bi"
+version = "0.1.0"
+description = "Conciliacion bancaria 3 vias (Norma 43 AEB, SEPA CAMT.053, CSV/Excel), controles FinOps vectorizados en Decimal puro, esquema estrella SQLite/Parquet/DuckDB, paquete Power BI y auditoria de gasto publico."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "finops-reconciler-bi contributors" },
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "pyarrow>=16.0.0",
+    "duckdb>=1.0.0",
+    "openpyxl>=3.1.2",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+    "requests>=2.31.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+]
+mcp = [
+    "mcp>=1.2.0",
+]
+
+[project.scripts]
+finops-bi = "finops_reconciler_bi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"finops_reconciler_bi.warehouse" = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

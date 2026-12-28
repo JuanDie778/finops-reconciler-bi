@@ -1,0 +1,142 @@
+[
+  {
+    "amount": "17104.23",
+    "check_date": "2009",
+    "contract_number": "19120",
+    "vendor_name": "POLISH/AMERICAN ASSOCIATION"
+  },
+  {
+    "amount": "98383.27",
+    "check_date": "2018",
+    "contract_number": "34408",
+    "vendor_name": "METROPOLITAN TENANTS ORGAN. 01"
+  },
+  {
+    "amount": "420877.01",
+    "check_date": "2002",
+    "department_name": "MAYORS OFFICE FOR PEOPLE WITH DISABILITIES",
+    "contract_number": "D6952900712",
+    "vendor_name": "IAM CARES"
+  },
+  {
+    "amount": "251044.03",
+    "check_date": "2010",
+    "contract_number": "15246",
+    "vendor_name": "POLISH/AMERICAN ASSOCIATION"
+  },
+  {
+    "amount": "398734.15",
+    "check_date": "2023",
+    "department_name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+    "contract_number": "186885",
+    "vendor_name": "BOYS & GIRLS CLUBS OF CHICAGO"
+  },
+  {
+    "amount": "18770",
+    "check_date": "2023",
+    "department_name": "DEPARTMENT OF PLANNING AND DEVELOPMENT",
+    "contract_number": "186176",
+    "vendor_name": "PUERTO RICAN CULTURAL CENTER"
+  },
+  {
+    "amount": "1558768.05",
+    "check_date": "2017",
+    "department_name": "DEPT OF GENERAL SERVICES",
+    "contract_number": "19318",
+    "vendor_name": "JONES LANG LASALLE AMERICAS, INC."
+  },
+  {
+    "amount": "95400",
+    "check_date": "2014",
+    "department_name": "CHICAGO DEPARTMENT OF TRANSPORTATION",
+    "contract_number": "28782",
+    "vendor_name": "INTUITIVE CONTROLS SYSTEMS, LLC."
+  },
+  {
+    "amount": "384454.75",
+    "check_date": "2002",
+    "department_name": "DEPARTMENT OF HUMAN RESOURCES",
+    "contract_number": "D9952250484",
+    "vendor_name": "KOREAN AMERICAN MERCHANTS ASN"
+  },
+  {
+    "amount": "129867.24",
+    "check_date": "2017",
+    "department_name": "CHICAGO DEPARTMENT OF TRANSPORTATION",
+    "contract_number": "30598",
+    "vendor_name": "F.H. PASCHEN, S.N. NIELSEN & ASSOCIATES, LLC"
+  },
+  {
+    "voucher_number": "PVRF212205404",
+    "amount": "19038",
+    "check_date": "03/02/2022",
+    "contract_number": "DV",
+    "vendor_name": "TABATHA PURDIS"
+  },
+  {
+    "voucher_number": "PV27232762143",
+    "amount": "70",
+    "check_date": "07/03/2023",
+    "contract_number": "DV",
+    "vendor_name": "MAHAMMD T TURKMANI"
+  },
+  {
+    "voucher_number": "PV54225400030",
+    "amount": "3750",
+    "check_date": "03/17/2022",
+    "contract_number": "DV",
+    "vendor_name": "KMW COMMUNITIES LLC"
+  },
+  {
+    "voucher_number": "PV57235700575",
+    "amount": "3068.16",
+    "check_date": "08/09/2023",
+    "contract_number": "DV",
+    "vendor_name": "THOMSON WEST"
+  },
+  {
+    "voucher_number": "PV84248442063",
+    "amount": "45111.74",
+    "check_date": "01/17/2025",
+    "department_name": "CHICAGO DEPARTMENT OF TRANSPORTATION",
+    "contract_number": "176643",
+    "vendor_name": "MOORE LANDSCAPES LLC"
+  },
+  {
+    "voucher_number": "PV57225793919",
+    "amount": "2522.64",
+    "check_date": "02/28/2023",
+    "contract_number": "DV",
+    "vendor_name": "EASTERWOOD, MARK E"
+  },
+  {
+    "voucher_number": "CVIP254100435",
+    "amount": "7914.54",
+    "check_date": "04/01/2025",
+    "department_name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH",
+    "contract_number": "116619",
+    "vendor_name": "ACCESS COMMUNITY HEALTH NETWORK"
+  },
+  {
+    "voucher_number": "PVCI26CI401700",
+    "amount": "350",
+    "check_date": "06/16/2026",
+    "department_name": "CHICAGO FIRE DEPARTMENT",
+    "contract_number": "32900",
+    "vendor_name": "AIR ONE EQUIPMENT INC"
+  },
+  {
+    "voucher_number": "PV50215035437",
+    "amount": "360",
+    "check_date": "04/11/2022",
+    "contract_number": "DV",
+    "vendor_name": "HAKEEMAH SHAMSUDDIN"
+  },
+  {
+    "voucher_number": "PV31243101781",
+    "amount": "2250",
+    "check_date": "09/06/2024",
+    "contract_number": "DV",
+    "vendor_name": "TRANSUNION RISK & ALTERNATIVE DATA SOLUTIONS INC"
+  }
+]
